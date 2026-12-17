@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One edge can destroy property (P) | Two graph problems</title>
+<style>
+@page { size: letter; margin: 0.58in 0.67in; }
+body { margin: 0; font-family: serif; font-size: 11.5pt; line-height: 1.27; color: #172b3d; background: white; }
+main { max-width: 516pt; margin: auto; padding: 16pt; }
+section { break-after: page; }
+section:last-child { break-after: auto; }
+h1, h2, .tag, .caption, .ref { font-family: sans-serif; }
+.tag { color: #116856; font-size: 9pt; font-weight: bold; margin: 0 0 7pt; }
+h1 { font-size: 21pt; line-height: 1.15; margin: 0 0 9pt; }
+h2 { font-size: 12.5pt; margin: 11pt 0 3pt; color: #0f655d; }
+p { margin: 0 0 6pt; }
+.eq { text-align: center; color: #102f4a; font-size: 12pt; margin: 6pt 0; }
+.result { padding: 8pt 10pt; background: #e8f5f1; margin: 6pt 0 9pt; }
+.caption { color: #42566b; margin: 3pt 0 8pt; font-size: 9pt; text-align: center; }
+.ref { color: #405468; font-size: 9pt; margin: 5pt 0; }
+a { color: #005f82; }
+svg { width: 100%; height: auto; display: block; }
+sub, sup { font-size: 74%; }
+@media screen { section + section { padding-top: 22pt; margin-top: 28pt; border-top: 1pt solid #c8d8df; } }
+@media print { main { padding: 0; } }
+</style>
+</head>
+<body><main>
+<section>
+<div class="tag">GRAPH THEORY &nbsp; / &nbsp; 01 &nbsp; &nbsp; RAICKWADE, CONJECTURE 2</div>
+<h1>One edge can destroy property (P)</h1>
+<p>A finite simple graph has <b>property (P)</b> if it has a real symmetric invertible matrix <i>A</i> whose nonzero off-diagonal entries are exactly its edges and whose inverse has zero diagonal. We call <i>A</i> a witness. Its own diagonal is unrestricted. By the cofactor formula this is equivalent to every principal one-vertex deletion of <i>A</i> being singular.</p>
+<div class="result"><b>Counterexample.</b> For every <i>m</i> ≥ 3, take two copies of the complete bipartite graph <i>K</i><sub><i>m</i>,2</sub>, with parts (<i>U</i>, <i>X</i>) and (<i>V</i>, <i>Y</i>), and add only the two matching edges <i>x</i><sub>1</sub><i>y</i><sub>1</sub> and <i>x</i><sub>2</sub><i>y</i><sub>2</sub>. This graph has (P). Adding <b>the edge between the two vertices of <i>X</i></b> destroys (P).</div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 516 109" width="516" height="109" role="img" aria-label="The ten-vertex graph. Each of three vertices U joins both X vertices. Each of three V vertices joins both Y vertices. Two horizontal edges match X and Y. The extra dashed edge joins the X vertices.">
+<g stroke="#506980" stroke-width="1.5" fill="none">
+<path d="M77 15 L190 23 L77 54 L190 85 L77 93 M77 15 L190 85 M77 93 L190 23 M190 23 L326 23 M190 85 L326 85 M439 15 L326 23 L439 54 L326 85 L439 93 M439 15 L326 85 M439 93 L326 23"/>
+</g>
+<path d="M190 23 L190 85" stroke="#b34020" stroke-width="2.9" stroke-dasharray="5 4" fill="none"/>
+<g fill="#116856" stroke="#ffffff" stroke-width="1.4">
+<circle cx="190" cy="23" r="6.5"/><circle cx="190" cy="85" r="6.5"/>
+<circle cx="439" cy="15" r="6.5"/><circle cx="439" cy="54" r="6.5"/><circle cx="439" cy="93" r="6.5"/>
+</g>
+<g fill="#193e68" stroke="#ffffff" stroke-width="1.4">
+<circle cx="77" cy="15" r="6.5"/><circle cx="77" cy="54" r="6.5"/><circle cx="77" cy="93" r="6.5"/>
+<circle cx="326" cy="23" r="6.5"/><circle cx="326" cy="85" r="6.5"/>
+</g>
+<g fill="#172b3d" font-size="12" font-family="sans-serif">
+<text x="46" y="19">u1</text><text x="46" y="58">u2</text><text x="46" y="97">u3</text>
+<text x="182" y="12">x1</text><text x="182" y="104">x2</text>
+<text x="318" y="12">y1</text><text x="318" y="104">y2</text>
+<text x="456" y="19">v1</text><text x="456" y="58">v2</text><text x="456" y="97">v3</text>
+<text x="201" y="58" fill="#ac3819">added edge</text>
+</g>
+</svg>
+<p class="caption">The case <i>m</i> = 3. Solid edges form the known graph <i>G</i><sub>3,2</sub> of Arunkumar and Samanta [2].</p>
+<h2>Why no matrix can work after the addition</h2>
+<p>Suppose the augmented graph has a witness <i>C</i>, and write <i>B</i> = <i>C</i><sup>−1</sup>. The diagonal of <i>CB</i> = <i>I</i> gives a balance equation at each vertex <i>i</i>, since <i>B</i><sub><i>ii</i></sub> = 0:</p>
+<p class="eq">∑<sub><i>j</i> adjacent to <i>i</i></sub> <i>C</i><sub><i>ij</i></sub> <i>B</i><sub><i>ij</i></sub> = 1. &nbsp; (1)</p>
+<p>Sum (1) over <i>X</i> ∪ <i>V</i> and subtract the sum over <i>Y</i> ∪ <i>U</i>. The two sides have equal size. Every original edge crosses the partition and cancels by symmetry. The new edge is counted twice, so</p>
+<p class="eq">2 <i>C</i><sub><i>x</i>1,<i>x</i>2</sub> <i>B</i><sub><i>x</i>1,<i>x</i>2</sub> = 0.</p>
+<p>The first factor after 2 is nonzero. Hence <i>B</i><sub><i>x</i>1,<i>x</i>2</sub> = 0, and the entire two-by-two block <i>B</i>[<i>X</i>,<i>X</i>] vanishes. For any <i>u</i> in <i>U</i> its only neighbors are in <i>X</i>. Restrict row <i>u</i> of <i>CB</i> to these two columns:</p>
+<p class="eq">0 = <i>C</i><sub><i>uu</i></sub> <i>B</i>[<i>u</i>,<i>X</i>] + <i>C</i>[<i>u</i>,<i>X</i>] <i>B</i>[<i>X</i>,<i>X</i>] = <i>C</i><sub><i>uu</i></sub> <i>B</i>[<i>u</i>,<i>X</i>].</p>
+<p>By (1), <i>B</i>[<i>u</i>,<i>X</i>] cannot be zero. Thus <i>C</i><sub><i>uu</i></sub> = 0 for every <i>u</i> in <i>U</i>. All <i>m</i> of those rows are now supported on only two columns. Since <i>m</i> ≥ 3 they are linearly dependent, a contradiction.</p>
+<p class="ref">This disproves the universal statement. It does not refute the weaker Conjecture 3, which asks for at least one successful addition. An explicit witness for the original graph follows on page 2.</p>
+</section>
+<section>
+<div class="tag">GRAPH THEORY &nbsp; / &nbsp; 02 &nbsp; &nbsp; CERTIFICATE FOR THE ORIGINAL GRAPH</div>
+<h1>A witness with integer entries</h1>
+<p>The starting graph is <i>G</i><sub><i>m</i>,2</sub> in [2, Theorem 4.1]. Its property (P) is known. Here is a direct certificate so that neither direction of the counterexample depends on an external theorem.</p>
+<p>Write <i>d</i> = <i>m</i> − 2 &gt; 0. Use diagonal entries 1 on <i>U</i>, <i>md</i> on <i>V</i>, <i>m</i> on <i>X</i> and <i>d</i> on <i>Y</i>. Give every <i>U</i>–<i>X</i> edge weight 1, every <i>V</i>–<i>Y</i> edge weight <i>d</i>, and the two matching edges weight <i>d</i>. All other off-diagonal entries are zero. This defines a symmetric matrix <i>A</i> on exactly the required graph.</p>
+<h2>Reduce to four vertices</h2>
+<p>Order the vertices as <i>U</i>, <i>V</i>, <i>X</i>, <i>Y</i>. Partition <i>A</i> into blocks [<i>D</i>, <i>R</i>; <i>R</i><sup>T</sup>, <i>H</i>], with a semicolon separating the block rows. Here <i>D</i> = diag(<i>I</i><sub><i>m</i></sub>, <i>md I</i><sub><i>m</i></sub>) and <i>H</i> is the four-by-four core on <i>X</i> ∪ <i>Y</i>. Let <i>F</i> = [0, 1; 1, 0] and let <i>I</i> denote the two-by-two identity.</p>
+<p>Eliminating <i>D</i> subtracts <i>m</i> times the all-ones matrix on <i>X</i> and <i>m d</i><sup>2</sup> / (<i>md</i>) = <i>d</i> times the all-ones matrix on <i>Y</i>. Thus the Schur complement and its inverse are</p>
+<p class="eq"><i>S</i> = <i>H</i> − <i>R</i><sup>T</sup> <i>D</i><sup>−1</sup> <i>R</i> = [−<i>mF</i>, <i>dI</i>; &nbsp;<i>dI</i>, −<i>dF</i>],</p>
+<p class="eq"><i>S</i><sup>−1</sup> = (1 / (2<i>d</i>)) [−<i>dF</i>, −<i>dI</i>; &nbsp;−<i>dI</i>, −<i>mF</i>].</p>
+<p>Direct multiplication works because <i>F</i><sup>2</sup> = <i>I</i> and <i>md</i> − <i>d</i><sup>2</sup> = 2<i>d</i>. In particular <i>A</i> is invertible. In a basis diagonalizing <i>F</i>, the two two-by-two factors of <i>S</i> each have determinant 2<i>d</i>. Hence</p>
+<p class="eq">det <i>A</i> = det <i>D</i> det <i>S</i> = (<i>md</i>)<sup><i>m</i></sup> · 4<i>d</i><sup>2</sup>.</p>
+<h2>Check every diagonal entry of the inverse</h2>
+<p>The core block of <i>A</i><sup>−1</sup> is <i>S</i><sup>−1</sup>, whose diagonal is zero. Its block on <i>U</i> ∪ <i>V</i> is</p>
+<p class="eq"><i>D</i><sup>−1</sup> + (<i>D</i><sup>−1</sup><i>R</i>) <i>S</i><sup>−1</sup> (<i>D</i><sup>−1</sup><i>R</i>)<sup>T</sup>.</p>
+<p>Each row of <i>D</i><sup>−1</sup><i>R</i> on <i>U</i> equals (1, 1, 0, 0); each row on <i>V</i> equals (0, 0, 1/<i>m</i>, 1/<i>m</i>). The two possible diagonal entries are therefore</p>
+<p class="eq"><i>U</i>: &nbsp; 1 − 2<i>d</i> / (2<i>d</i>) = 0, &emsp; <i>V</i>: &nbsp; 1 / (<i>md</i>) − 2<i>m</i> / (2<i>d m</i><sup>2</sup>) = 0.</p>
+<div class="result"><b>Ten-vertex case.</b> At <i>m</i> = 3 every edge has weight 1. The diagonal is 1 on <i>U</i> and <i>Y</i>, and 3 on <i>V</i> and <i>X</i>. The determinant is 108 and all ten principal nine-by-nine minors vanish. Together with page 1 this gives a counterexample on each even order 2<i>m</i> + 4 ≥ 10.</div>
+<p class="ref">[1] P. Raickwade, <i>Graph operations preserving property (P)</i>, <a href="https://arxiv.org/pdf/2612.24884v1#page=4">arXiv:2612.24884v1</a>, Definition 1.1 and Conjecture 2 (p. 4); see also §8 (p. 18).</p>
+<p class="ref">[2] G. Arunkumar and P. Samanta, <i>The Cycle Rank Threshold: Perfect Matchings and Bipartite Parter Graphs</i>, <a href="https://arxiv.org/pdf/2608.09869v2#page=8">arXiv:2608.09869v2</a>, §4.1 and Theorem 4.1.</p>
+</section>
+<section>
+<div class="tag">GRAPH THEORY &nbsp; / &nbsp; 03 &nbsp; &nbsp; RAICKWADE, PROBLEM 4.9</div>
+<h1>Two cycles with a common vertex</h1>
+<div class="result"><b>Answer.</b> For <i>p</i>, <i>q</i> ≥ 3, identify one vertex of a cycle of length <i>p</i> with one vertex of a cycle of length <i>q</i>. The resulting graph ∞(<i>p</i>, <i>q</i>) has property (P) <b>if and only if at least one of <i>p</i>, <i>q</i> is odd</b>.</div>
+<h2>A general rule for gluing at one vertex</h2>
+<p>Write P(<i>G</i>) for the existence of a witness as defined on page 1. Suppose <i>G</i> = <i>H</i> ∪ <i>K</i>, with <i>H</i> and <i>K</i> sharing just the vertex <i>v</i>. There are no edges between the two sides off <i>v</i>. Then</p>
+<p class="eq">P(<i>G</i>) &nbsp; ⇔ &nbsp; [P(<i>H</i>) and P(<i>K</i> − <i>v</i>)] &nbsp; or &nbsp; [P(<i>H</i> − <i>v</i>) and P(<i>K</i>)].</p>
+<p><b>Necessity.</b> In a witness <i>A</i> for <i>G</i>, deleting <i>v</i> leaves a singular matrix of nullity exactly one: removing one row and one column can decrease rank by at most two. This matrix is block diagonal on <i>H</i> − <i>v</i> and <i>K</i> − <i>v</i>. Exactly one of those blocks is invertible. By relabeling, let it be <i>D</i> on <i>K</i> − <i>v</i>.</p>
+<p>Order the vertices of <i>H</i> first, and write <i>e</i> for the coordinate vector of <i>v</i> there. The cross block is <i>e r</i><sup>T</sup> for some column <i>r</i>. Eliminate <i>D</i> to get the invertible Schur complement</p>
+<p class="eq"><i>S</i> = <i>A</i>[<i>H</i>,<i>H</i>] − (<i>r</i><sup>T</sup><i>D</i><sup>−1</sup><i>r</i>) <i>ee</i><sup>T</sup>.</p>
+<p>Only the diagonal entry at <i>v</i> changes. The two diagonal blocks of <i>A</i><sup>−1</sup> are</p>
+<p class="eq"><i>S</i><sup>−1</sup> &emsp; and &emsp; <i>D</i><sup>−1</sup> + (<i>e</i><sup>T</sup><i>S</i><sup>−1</sup><i>e</i>) <i>D</i><sup>−1</sup><i>rr</i><sup>T</sup><i>D</i><sup>−1</sup>.</p>
+<p>The first has zero diagonal, so the correction in the second vanishes. Thus <i>S</i> witnesses P(<i>H</i>) and <i>D</i> witnesses P(<i>K</i> − <i>v</i>).</p>
+<p><b>Sufficiency.</b> Conversely, given these two witnesses <i>S</i> and <i>D</i>, choose <i>r</i> nonzero exactly at the neighbors of <i>v</i> in <i>K</i>. Set <i>A</i>[<i>H</i>,<i>H</i>] = <i>S</i> + (<i>r</i><sup>T</sup><i>D</i><sup>−1</sup><i>r</i>) <i>ee</i><sup>T</sup>, use the cross block <i>e r</i><sup>T</sup> and its transpose, and lower block <i>D</i>. The Schur complement is <i>S</i>, so <i>A</i> is invertible. The same inverse formula proves its inverse diagonal is zero. The other case follows by switching the sides.</p>
+<h2>Application to cycles</h2>
+<p>Each cycle has (P), and deleting one vertex from a cycle of length <i>k</i> leaves a path on <i>k</i> − 1 vertices. A path has (P) exactly when its order is even. Proofs are on page 4. Applying the rule above gives precisely the stated parity condition.</p>
+<h2>Consequence for graphs with exactly one cycle</h2>
+<p>Combined with [1, Theorem 4.7], this removes the exception in that theorem: any single missing edge may be added to a connected unicyclic graph with (P) without losing (P).</p>
+<p>Indeed, the exceptional case is when deleting pendant paths of even order from the augmented graph leaves ∞(<i>p</i>, <i>q</i>). If a cycle is odd, the preceding result and [1, Proposition 2.7] give (P) for the augmented graph. If both cycles are even, this core is bipartite of odd order. Reattaching the deleted paths preserves both facts. Removing the added edge would therefore leave the original graph bipartite of odd order, impossible by (1).</p>
+<p class="ref">Source: [1], <a href="https://arxiv.org/pdf/2612.24884v1#page=12">Problem 4.9 (p. 12)</a> and Figure 13. For a related use of singular blocks at a cut vertex, see [2, proof of Proposition 4.2].</p>
+</section>
+<section>
+<div class="tag">GRAPH THEORY &nbsp; / &nbsp; 04 &nbsp; &nbsp; BASE CASES AND A CONSEQUENCE</div>
+<h1>From cycles to cactus graphs</h1>
+<p>Here are elementary proofs of the known path and cycle cases [1, Proposition 2.9], followed by a structural consequence of the gluing rule.</p>
+<h2>Paths and even cycles</h2>
+<p>In any bipartite graph with property (P), summing equation (1) over either part gives the same sum over edges. Thus the parts must have equal size. This excludes paths of odd order.</p>
+<p>On an even path take the adjacency matrix: it is invertible because the determinant expansion has just one nonzero term, its unique perfect matching. On an even cycle put weight 2 on one edge and 1 on all others, with diagonal zero. In bipartition order the matrix is [0, <i>M</i>; <i>M</i><sup>T</sup>, 0], where the determinant of <i>M</i> has exactly two nonzero terms, of absolute values 1 and 2. Hence <i>M</i> is invertible. In both examples the inverse is also block off-diagonal, as required.</p>
+<h2>Odd cycles</h2>
+<p>For an odd cycle of length <i>k</i>, let <i>T</i> be its adjacency matrix and put <i>A</i> = 2 cos(π/<i>k</i>) <i>I</i> − <i>T</i>. The eigenvalues of <i>T</i> are 2 cos(2π<i>j</i>/<i>k</i>) for 0 ≤ <i>j</i> &lt; <i>k</i>, by applying <i>T</i> to the Fourier vectors around the cycle. Equality with 2 cos(π/<i>k</i>) would require 2<i>j</i> ≡ ±1 modulo 2<i>k</i>, which is impossible. Thus <i>A</i> is invertible.</p>
+<p>Deleting any vertex leaves the same shifted path matrix. Its kernel contains the nonzero vector with entries sin(π<i>j</i>/<i>k</i>), 1 ≤ <i>j</i> &lt; <i>k</i>: the endpoint values at 0 and <i>k</i> vanish and the sine addition identity gives the required recurrence. All one-vertex deletions are therefore singular. This construction also works for even cycles.</p>
+<h2>Cactus graphs</h2>
+<div class="result"><b>Corollary.</b> In any finite simple graph where no edge belongs to two distinct simple cycles, (P) holds exactly when its vertices can be partitioned into single edges and odd cycles of the graph. The chosen subgraph need not be induced.</div>
+<p><b>Proof.</b> Both properties hold component by component (use block diagonal matrices for (P)). For the covering property the gluing rule on page 3 holds verbatim: the edge or cycle covering <i>v</i> lies wholly on one side, and the other side must be covered without <i>v</i>. Conversely such covers combine.</p>
+<p>A connected cactus without a cut vertex is a singleton, a single edge, or a cycle. Indeed, if it contains a cycle, any chord or any path outside the cycle between distinct cycle vertices would give a second cycle using an edge of the first. Any remaining component attached at just one cycle vertex would make that vertex a cut vertex. The acyclic case is a tree.</p>
+<p>The two properties agree on all three base cases: a singleton has neither, a single edge has both, and any cycle is either odd or has a perfect matching. Splitting at cut vertices, all the smaller graphs in the rule remain cacti. Induction on the order now proves the corollary.</p>
+</section>
+</main></body>
+</html>
